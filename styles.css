@@ -1822,3 +1822,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 @media(min-width:1025px){
   .ft-grid{grid-template-columns:minmax(120px,.7fr) minmax(170px,1.1fr) minmax(170px,1fr) minmax(220px,1.3fr) minmax(190px,1.1fr)}
 }
+
+/* update 2026-12-19: ссылки в текстах лендингов */
+.landing-copy a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(47,230,255,.35);transition:border-color .3s}
+.landing-copy a:hover{border-color:var(--accent)}
