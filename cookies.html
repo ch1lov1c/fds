@@ -2,7 +2,7 @@
 <html lang="ru">
 <head><meta charset="utf-8"/>
 
-<meta content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self';" http-equiv="Content-Security-Policy"/>
+<meta content="default-src 'self'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://mc.yandex.ru https://mc.yandex.com; font-src 'self'; connect-src 'self' https://mc.yandex.ru https://mc.yandex.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self';" http-equiv="Content-Security-Policy"/>
 <meta content="strict-origin-when-cross-origin" name="referrer"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <!-- @wn:head -->
@@ -50,10 +50,10 @@
 <div class="wrap legal-layout">
 <aside class="legal-side"><span class="legal-side-label">Разделы</span><nav aria-label="Документы"><a href="privacy.html">Конфиденциальность →</a><a href="consent.html">Согласие на обработку →</a><a href="terms.html">Условия заказа →</a><a href="security.html">Безопасность →</a><a aria-current="page" href="cookies.html">Cookie и хранилище →</a></nav></aside>
 <article class="legal-content">
-<section class="legal-block"><h2>Что используется на сайте</h2><p>В текущей версии страницы WEBNICSS не подключают аналитические счётчики и рекламные пиксели и не записывают собственные аналитические или рекламные cookie. Для работы интерфейса используется техническое хранилище браузера. Это не то же самое, что файл cookie.</p><p>При загрузке сайта техническая инфраструктура GitHub Pages может получать IP-адрес, время запроса и сведения браузера. Подробнее об обработке данных — в <a href="privacy.html">политике конфиденциальности</a>.</p></section>
-<section class="legal-block"><h2>Технические отметки</h2><p><strong>sessionStorage · wn_loader.</strong> Отметка о показе заставки нужна для работы интерфейса. Она хранится в текущей вкладке и обычно удаляется при её закрытии, в зависимости от настроек браузера.</p><p><strong>localStorage · wn_cookie_notice_v1.</strong> Время, до которого не показывать уведомление о хранилище. Отметка не содержит имени или контактов и не отправляется с заявкой. Уведомление повторится через 180 дней; устаревшая отметка удаляется при следующем посещении. Нажатие «Понятно» не является согласием на рекламу, аналитику или обработку данных формы.</p><p>Текст заявки в хранилище браузера не сохраняется. Пока страница открыта, при ошибке отправки введённый текст остаётся в полях формы.</p></section>
+<section class="legal-block"><h2>Что используется на сайте</h2><p>С вашего разрешения Яндекс Метрика (счётчик 114893882) использует cookie для анализа посещаемости, переходов по ссылкам и успешных отправок заявок. Сервис получает сведения о браузере и устройстве, IP-адрес, адрес страницы и источник перехода. Вебвизор отключён. В событие успешной отправки мы не включаем текст заявки или контакты. Для работы интерфейса используется техническое хранилище браузера. Это не то же самое, что файл cookie.</p><p>При загрузке сайта техническая инфраструктура GitHub Pages может получать IP-адрес, время запроса и сведения браузера. Подробнее об обработке данных — в <a href="privacy.html">политике конфиденциальности</a>.</p></section>
+<section class="legal-block"><h2>Технические отметки</h2><p><strong>sessionStorage · wn_loader.</strong> Отметка о показе заставки нужна для работы интерфейса. Она хранится в текущей вкладке и обычно удаляется при её закрытии, в зависимости от настроек браузера.</p><p><strong>localStorage · wn_analytics_v2.</strong> Браузер запоминает ваш выбор по аналитике на 180 дней. Отказ не ограничивает доступ к сайту и отправке заявок.</p><p>Текст заявки в хранилище браузера не сохраняется. Пока страница открыта, при ошибке отправки введённый текст остаётся в полях формы.</p></section>
 <section class="legal-block"><h2>Сторонние площадки</h2><p>При отправке формы данные заявки передаются сервису Zapnoty. При переходе по ссылкам Telegram или ВКонтакте вы покидаете сайт WEBNICSS: выбранная площадка может применять собственные технологии хранения и свою политику конфиденциальности.</p></section>
-<section class="legal-block" id="cookie-management"><h2>Управление данными браузера</h2><p>Вы можете удалить cookie и данные сайтов или запретить хранение в настройках браузера. После удаления технической отметки уведомление появится снова; некоторые функции интерфейса могут работать иначе.</p><p>Если на сайте появятся необязательные средства аналитики или рекламы, их подключение и условия использования будут описаны отдельно, а необходимые средства выбора — представлены до их загрузки.</p></section>
+<section class="legal-block" id="cookie-management"><h2>Управление данными браузера</h2><p>Вы можете удалить cookie и данные сайтов или запретить хранение в настройках браузера. После удаления технической отметки уведомление появится снова; некоторые функции интерфейса могут работать иначе.</p><p>Изменить решение можно в любое время. Отказ останавливает дальнейшую загрузку счётчика. Уже сохранённые cookie можно удалить в браузере.</p><p id="wnChoice" aria-live="polite"></p><button class="cookie-notice__button" id="wnSettings" type="button">Изменить выбор</button></section>
 <section class="legal-block"><h2>Контакты</h2><p>По вопросам обработки данных обращайтесь к оператору Карповичу Владиславу Александровичу: <a href="tel:+79616605870">+7 (961) 660-58-70</a>.</p></section>
 <div class="legal-inline-nav"><a href="/">← На главную</a><a href="privacy.html">Политика конфиденциальности →</a></div>
 </article>
@@ -146,9 +146,9 @@
 <aside aria-labelledby="cookieNoticeTitle" class="cookie-notice" hidden="" id="cookieNotice" role="region">
 <div class="cookie-notice__eyebrow">WEBNICSS · приватность</div>
 <h2 class="cookie-notice__title" id="cookieNoticeTitle">Cookie и данные браузера</h2>
-<p class="cookie-notice__text">Для работы интерфейса и показа этого уведомления используется техническое хранилище. Аналитические и рекламные cookie сейчас не подключены.</p>
-<div class="cookie-notice__actions"><a class="cookie-notice__link" href="cookies.html">Подробнее</a><button class="cookie-notice__button" id="cookieNoticeDismiss" type="button">Понятно</button></div>
+<p class="cookie-notice__text">Разрешить Яндекс Метрике использовать cookie для статистики посещений и заявок? Сайт работает и без аналитики. <a class="cookie-notice__link" href="/cookies.html#cookie-management">Подробнее</a></p>
+<div class="cookie-notice__actions" style="gap:8px;flex-wrap:wrap"><button class="cookie-notice__button" style="flex:1;padding:9px 5px" id="cookieNoticeDismiss" type="button">Отказаться</button><button class="cookie-notice__button" style="flex:1;padding:9px 5px" id="wnAllow" type="button">Разрешить</button></div>
 </aside>
-<script src="cookie-notice.js"></script>
+<script src="cookie-notice.js?v=20261227a"></script>
 <script src="flow.js"></script><script src="cinema.js"></script></body>
 </html>

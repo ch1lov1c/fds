@@ -368,6 +368,7 @@ if ($('#svRoot')) {
       let result = null;
       try { result = await response.json(); } catch (_) { /* вернём честную ошибку */ }
       if (!response.ok || !result || result.ok !== true) throw new Error('not accepted');
+      try { window.ym?.(114893882, 'reachGoal', 'wn_lead_success'); } catch { /* статистика не влияет на отправку */ }
       const selectedValue = select.value;
       form.reset(); select.value = selectedValue;
       sentId = ''; fingerprint = ''; consentAt = '';
