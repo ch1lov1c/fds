@@ -1,0 +1,46 @@
+.quote-launch{display:none;position:fixed;top:16px;right:132px;height:36px;padding:0 16px;z-index:60;border-radius:4px;background:var(--accent);color:#00181c;font:700 14px var(--f-body);align-items:center;gap:12px}
+body.quote-ready:not(.is-loading):not(:has(.menu-open)) .quote-launch{display:flex}
+.hero-cta .quote-primary,.quote-primary:hover{background:#53eaff;color:#03191e}
+.hero-cta .quote-primary .btn-arrow{background:#00323d15;color:#00191f}
+.hero-lead strong{color:white;font-weight:600}
+dialog.estimate{box-sizing:border-box;position:fixed;inset:0;width:min(560px,calc(100vw - 24px));max-height:92dvh;margin:auto;border:1px solid #34515a;padding:0;background:#0c1012;color:white;overflow:auto;overscroll-behavior:contain;border-radius:18px;box-shadow:0 24px 100px #000b;font:15px/1.45 var(--f-body);text-align:left}
+.estimate::backdrop{background:#020608ce;backdrop-filter:blur(6px)}
+html:has(.estimate[open]){overflow:hidden}
+.estimate [hidden]{display:none!important}
+.estimate button,.estimate a,.quote-launch,.quote-line{cursor:pointer}
+.estimate button:focus-visible,.estimate a:focus-visible,.quote-launch:focus-visible,.quote-line:focus-visible{outline:2px solid white;outline-offset:2px}
+.qbar{position:sticky;top:0;padding:14px 22px 10px 28px;background:#0c1012;display:flex;align-items:center;justify-content:space-between;z-index:5}
+.qbar span,.qbar button:first-child{color:#6be6f8;font:600 12px var(--f-body);letter-spacing:.07em}
+.qbar button:last-child{width:38px;height:38px;background:#192125;border-radius:50%;font:26px/1 Arial;color:#fff}
+.estimate .qview,.qslot{padding:4px 28px 0}
+.estimate h2{font:800 clamp(24px,4vw,36px)/1.07 var(--f-disp);letter-spacing:-.04em;margin:0 0 20px}
+.qpick{display:grid;grid-template-columns:2fr 3fr;gap:10px}
+.qpick select{font-size:16px;min-height:44px;padding:10px 30px 10px 10px;width:100%;text-overflow:ellipsis}
+.qpick .project-select-wrap:after{top:8px;right:10px}
+.qresult{margin:19px 0;padding:20px;border:1px solid #284149;border-radius:12px;background:radial-gradient(ellipse at top right,#16415175,transparent 70%),#101a1e}
+.qresult strong{display:block;color:#89efff;font:750 clamp(24px,5vw,36px)/1.1 var(--f-disp);letter-spacing:-.03em}
+.qresult p{margin:8px 0 12px;font-size:15px}
+.qresult ul{list-style:none;padding:0;margin:0;color:#d4dfe3;font-size:14px}
+.qresult li{position:relative;padding-left:17px;margin-top:6px}
+.qresult li:before{content:'✓';position:absolute;left:0;color:var(--accent)}
+.qresult small{display:block;margin-top:14px;color:#b1c2c7;font-size:12px}
+.qdirect{display:flex;gap:10px;margin:10px 28px 24px}
+.qdirect a{flex:1;display:flex;justify-content:center;align-items:center;border:1px solid #34454c;border-radius:5px;color:#e5faff;min-height:44px;font-size:14px}
+.qdirect a:hover,.quote-line:hover{color:white;background:#193138}
+.qslot #projectInquiry fieldset{gap:13px}
+.qslot .project-field input,.qslot .project-field textarea,.qslot .project-field select{font-size:16px;min-height:42px;padding:10px 12px}
+.qslot .project-field textarea{min-height:64px}
+.qslot .project-field[for=projectService]{display:none}
+.qslot .project-privacy-note{margin-top:0}
+.qslot .project-form-status{margin:8px 0 0}
+.qslot h2{font-size:24px;margin-bottom:14px}
+.quote-line{display:block;color:#79eaff;font:600 13px var(--f-body);margin-top:9px;padding:8px 10px;background:#122126;border:1px solid #244850;border-radius:5px}
+.pj-foot .quote-similar{background:#173136;color:#8ef3ff}
+.pj-foot{flex-wrap:wrap}
+@media(max-width:1450px){.take .hero-info p:last-child{display:none}}
+@media(max-width:1000px){.take .hero-info,.nav-info{display:none}}
+@media(max-width:650px){.quote-launch{right:122px;font-size:12px;padding:0 10px;gap:5px}.estimate .qview,.qslot{padding:3px 17px 18px}.qbar{padding:10px 14px 8px 17px}.qpick{grid-template-columns:1fr;gap:9px}.qresult{margin:12px 0;padding:14px}.qresult li{font-size:13px}.estimate h2{margin-bottom:13px}.estimate .project-send{height:48px}.estimate .project-send span:last-child{height:38px}.qpick .project-field{gap:4px}}
+@media(max-width:380px){.quote-launch{right:111px;padding:0 7px}.quote-launch span{display:none}.nav-logo{font-size:13px}.menu-btn{right:8px;font-size:14px}}
+@media(max-width:650px){.qdirect{margin:0 17px 17px}.estimate .qslot{padding-bottom:0}.hero-cta .quote-primary .btn-label{margin-right:4px}}
+@media(max-width:345px){.quote-launch{font-size:11px;right:104px}.nav-logo{font-size:11px}}
+#qBrief{color:#abdce4;font-size:14px;margin:-5px 0 15px}.quote-launch:focus-visible{outline:2px solid #fff}
