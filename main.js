@@ -60,14 +60,6 @@ if (!hasGsap) {
   else killLoader();
 }
 
-/* ---------- прелоадер: показываем только на первом визите сессии ---------- */
-const loaderSeen = true;
-if (loaderSeen) {
-  document.documentElement.classList.add('loader-skip');
-  document.body?.classList.remove('is-loading');
-  const pre = $('.loader'); if (pre) pre.style.display = 'none';
-}
-
 /* ============================================================
    ДАННЫЕ — единый источник: data.js (window.WN_DATA).
    Статический HTML (меню, услуги, цены, команда, FAQ) собирается
@@ -508,7 +500,7 @@ function bootGlitch() {
   setTimeout(() => scramble(glitchEl), 500);
   setInterval(() => { glitchBurst(380); setTimeout(() => scramble(glitchEl), 120); }, 5200);
 }
-if (!hasGsap) setTimeout(bootGlitch, 900);
+
 
 /* ============================================================
    КУРСОР
@@ -728,109 +720,19 @@ if (hasGsap) {
   gsap.fromTo('.ft-cta', { y: 60, opacity: 0 }, { y: 0, opacity: 1, ease: 'none',
     scrollTrigger: { trigger: '.footer', start: 'top 90%', end: 'top 30%', scrub: true } });
 
-  /* загрузчик → интро */
-  gsap.set('[data-intro]', { y: -22, opacity: 0 });
-  const finishIntro = () => {
+  // The hero paints at full opacity while the shell prepares.
+  window.wnReady = () => {
     document.body.classList.remove('is-loading');
     lenis.start();
     ScrollTrigger.refresh();
-    deepLink();
+    if(location.hash) deepLink();
   };
-  if (loaderSeen) {
-    /* Повторный визит: не задерживаем переход к якорю анимацией для reduced motion. */
-    gsap.set('.loader', { display: 'none' });
-    bootGlitch();
-    if (reduce) {
-      gsap.set('[data-intro]', { y: 0, opacity: 1 });
-      finishIntro();
-    } else {
-      gsap.to('[data-intro]', { y: 0, opacity: 1, duration: .56, ease: 'expo.out', stagger: .025,
-        onComplete: finishIntro });
-    }
-  }
-  const loader = () => new Promise(done => {
-    if (loaderSeen) return done();
-    const cv = $('.ld-sphere');
-    const ctx = cv.getContext('2d');
-    const line = $('[data-loader-line]');
-    const cx = cv.width / 2, cy = cv.height / 2, R = cx * 0.8;
-    const TOTAL = 120;
-    const flies = [];
-    for (let i = 0; i < TOTAL; i++) {
-      const phi = Math.acos(-1 + (2 * i) / TOTAL);
-      const theta = Math.sqrt(TOTAL * Math.PI) * phi;
-      flies.push({
-        x: cx + R * Math.sin(phi) * Math.cos(theta),
-        y: cy + R * Math.sin(phi) * Math.sin(theta),
-        z: R * Math.cos(phi)
-      });
-    }
-    const draw = (p) => {
-      ctx.clearRect(0, 0, cv.width, cv.height);
-      const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, R);
-      grad.addColorStop(0, 'rgba(47,230,255,.12)');
-      grad.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = grad;
-      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = 'rgba(47,230,255,.22)';
-      ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
-      const lit = Math.floor(p * TOTAL);
-      for (let i = 0; i < TOTAL; i++) {
-        const f = flies[i], isLit = i < lit;
-        const d = 1 - Math.abs(f.z) / R;
-        const size = isLit ? 1.6 + d * 2.6 : 0.7 + d * 1.2;
-        const alpha = isLit ? 0.65 + d * 0.25 : 0.06 + d * 0.06;
-        ctx.fillStyle = isLit ? (i % 2 === 0 ? '#2fe6ff' : '#8b5cf6') : 'rgba(255,255,255,.05)';
-        ctx.globalAlpha = alpha;
-        ctx.beginPath(); ctx.arc(f.x, f.y, size, 0, Math.PI * 2); ctx.fill();
-        ctx.globalAlpha = 1;
-      }
-    };
-    gsap.set('.ld-tag,.ld-name-char,.ld-light,.ld-meta,.ld-sphere-wrap', { opacity: 0 });
-    gsap.set('.ld-content', { opacity: 0 });
-    gsap.set(line, { scaleX: 0 });
-    const prog = { v: 0 };
-    gsap.timeline({ onComplete: done })
-      .to('.ld-content', { opacity: 1, duration: 0.5, ease: 'power2.out' })
-      .to(prog, {
-        v: 1, duration: reduce ? 0.5 : 1.9, ease: 'power2.inOut',
-        onUpdate: () => draw(prog.v)
-      })
-      .to('.ld-sphere-wrap,.ld-tag', { opacity: 1, duration: 0.5 }, '<0.25')
-      .to('.ld-light', { xPercent: 240, duration: 1.2, ease: 'power2.inOut', opacity: 1 }, '<0.15')
-      .to('.ld-name-char', { opacity: 1, y: 0, duration: 0.55, ease: 'expo.out', stagger: 0.045 }, '<0.25')
-      .to('.ld-meta', { opacity: 1, duration: 0.5 }, '<0.35')
-      .to({}, { duration: 0.5 })
-      .to('.ld-content', { y: -46, opacity: 0, duration: 0.45, ease: 'power3.in' }, '+=0.18')
-      .to('.ld-front', { yPercent: -100, duration: 0.9, ease: 'power4.inOut' }, '-=0.12')
-      .to('.ld-back', { yPercent: -100, duration: 0.9, ease: 'power4.inOut' }, '-=0.78')
-      .set('.loader', { display: 'none' })
-      .add(() => storageSet('sessionStorage', 'wn_loader', '1'));
-  });
-  loader().then(() => {
-    if (loaderSeen) return; /* интро уже запущено выше */
-    bootGlitch();
-    if (reduce) {
-      gsap.set('[data-intro]', { y: 0, opacity: 1 });
-      finishIntro();
-    } else {
-      gsap.to('[data-intro]', { y: 0, opacity: 1, duration: 1.4, ease: 'expo.out', stagger: .05,
-        delay: .35, onComplete: finishIntro });
-    }
-  });
+  if(document.documentElement.matches('.loader-skip,.wn-enter')) window.wnReady();
   $('.to-top')?.addEventListener('click', () => lenis.scrollTo(0, { duration: 2.6 }));
 } else {
   /* ---------- ФОЛБЭК БЕЗ GSAP ---------- */
   document.documentElement.classList.add('no-gsap');
-  const loaderEl = $('.loader');
-  if (loaderSeen) { loaderEl.style.display = 'none'; document.body.classList.remove('is-loading'); deepLink(); }
-  setTimeout(() => {
-    loaderEl.style.display = 'none';
-    document.body.classList.remove('is-loading');
-    storageSet('sessionStorage', 'wn_loader', '1');
-    deepLink();
-  }, 1900);
+  document.body.classList.remove('is-loading'); deepLink();
   const io = new IntersectionObserver(es => es.forEach(en => {
     if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
   }), { threshold: .15 });

@@ -35,7 +35,8 @@
   return Array.from({length:n},(_,i)=>[cos(lat),sin(lat),tau*i/n,lat])
  }).flat();
  scene('.studio-grid','wn-space',(c,w,h,t,x,y)=>{
-  const R=w*.318, tilt=.36+y*1.6,ct=cos(tilt),st=sin(tilt),turn=t*.27+x*3;
+  const p=document.querySelector('.studio-grid')._pass||0;
+  const R=w*(.21+.105*sin(p*PI)+.07*p),tilt=.72-p*1.16+y*1.6,ct=cos(tilt),st=sin(tilt),turn=t*.19+x*3+p*6.28;
   c.save();c.rotate(-.29);
   function orbit(front){
    for(let j=0;j<3;j++){
@@ -59,7 +60,7 @@
   for(const [a,b,l,lat] of dots){
    const q=l+turn,z=a*cos(q)*ct+b*st;if(z<-.08)continue;
    const pulse=sin(5*l+lat*8+t*1.4)*.5+.5,band=sin(lat*11+sin(3*l+t*.52)*2-t*1.6)*.5+.5;
-   const r=R*(1+.04*pulse+.035*band);
+   const r=R*(1+.04*pulse+.035*band+.45*(1-Math.min(1,p*3))*sin(l*6+lat*4));
    const p=Math.max(.65,w/460)*(.68+band*1.15+pulse*.5);
    c.fillStyle=band>.87?'#dcffff':'#55eaff';c.globalAlpha=.19+.53*band+.23*pulse;
    c.fillRect(a*sin(q)*r,(b*ct-a*cos(q)*st)*r,p,p)

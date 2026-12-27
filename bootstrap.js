@@ -1,21 +1,21 @@
-/* Загрузчик: все скрипты хранятся на сайте; работа без доступного storage. */
-(function () {
-  'use strict';
-  try {
-    if (document.documentElement) {
-      document.documentElement.classList.add('loader-skip');
-    }
-  } catch (_) { /* Приватный режим или запрет хранилища не должны ломать страницу. */ }
-
-  window.setTimeout(function () {
-    if (window.__wnBoot) return;
-    document.documentElement.classList.add('loader-skip');
-    if (document.body) document.body.classList.remove('is-loading');
-    var loader = document.querySelector('.loader');
-    if (loader) loader.style.display = 'none';
-    document.querySelectorAll('[data-intro]').forEach(function (element) {
-      element.style.opacity = 1;
-      element.style.transform = 'none';
-    });
-  }, 2500);
-}());
+(() => {
+  const root=document.documentElement;
+  let done=false;
+  function reveal(){
+    if(done)return;
+    done=true;
+    document.body.classList.remove('is-loading');
+    root.classList.add('wn-enter');
+    window.wnReady?.();
+    setTimeout(()=>root.classList.add('loader-skip'),550);
+  }
+  window.wnReveal=reveal;
+  setTimeout(reveal,1600);
+  addEventListener('pageshow',e=>{if(e.persisted)reveal()});
+  document.addEventListener('DOMContentLoaded',()=>{
+    const wait=matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash?0:Math.max(0,720-performance.now());
+    Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,500))])
+      .then(()=>setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(reveal)),Math.max(0,wait-(performance.now()-start))));
+    const start=performance.now();
+  },{once:true});
+})();

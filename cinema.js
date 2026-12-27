@@ -60,6 +60,7 @@ if(hero&&$('.wn-art')&&innerHeight>=530){
    el.style.opacity=a-b;el.inert=a-b<.5;el.style.transform='translateY('+(-50+(1-a-b)*60)+'%)';
   });
   line.style.opacity=intro;line.firstChild.style.transform='scaleX('+p+')';
+  $('.product').style.transform='scale('+(1+.32*exit)+') rotate('+(-6*exit)+'deg)';
   $('.product').style.translate='0 '+(-exit*3)+'vh';
  });
 }
@@ -69,11 +70,11 @@ if(deck&&innerHeight>=530){
  const cards=[...deck.querySelectorAll('.pj-mini')],bar=$('.wn-control');
  function paint(){
   const raw=cl(-work.getBoundingClientRect().top/(work.offsetHeight-work.firstElementChild.offsetHeight))*4;
-  if(deck.raw===raw&&deck.width===innerWidth)return;deck.raw=raw;deck.width=innerWidth;const t=Math.floor(raw)+ease(raw%1);
+  if(deck.raw===raw&&deck.width===innerWidth)return;deck.raw=raw;deck.width=innerWidth;const t=raw*.32+(Math.floor(raw)+ease(raw%1))*.68;
   deck.slide=Math.round(t);
   cards.forEach((el,i)=>{
    const a=i-t,d=Math.abs(a),s=Math.sign(a),k=Math.min(1,d);
-   el.style.setProperty('--camera','translate(-50%,-50%) translate3d('+s*(innerWidth<740?67:88)*(k+.69*(d-k))+'%,'+d*d*5+'%,'+(-d*235)+'px) rotateY('+(-s*k*39)+'deg) rotateZ('+a*6+'deg)');
+   el.style.setProperty('--camera','translate(-50%,-50%) translate3d('+s*(innerWidth<740?73:90)*(k+.61*(d-k))+'%,'+(Math.sin(a*1.8)*14+d*3)+'%,'+(-d*215+Math.sin(t*Math.PI)**2*78)+'px) rotateY('+(-s*k*43)+'deg) rotateX('+(-k*13)+'deg) rotateZ('+a*10+'deg)');
    el.style.filter='brightness('+Math.max(.15,1-.48*d)+')';el.style.zIndex=Math.round(100-d*20);el.classList.toggle('wn-current',i===deck.slide);
   });
   bar.children[1].setAttribute('aria-label',cards[deck.slide].getAttribute('aria-label'));
@@ -93,7 +94,7 @@ if(art){
  });
  });
 }
-const objects=[...document.querySelectorAll('.pj-card .pj-media,.process-step,.legal-block h2,.tm-card,.sv-type,.sv-row,.wn-space')];
+const objects=[...document.querySelectorAll('.pj-card .pj-media,.process-step,.legal-block h2')];
 const live=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?live.add(e.target):live.delete(e.target));queue()},{rootMargin:'15%'});
 objects.forEach(x=>io.observe(x));
 let busy=false;
