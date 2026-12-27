@@ -14,7 +14,7 @@ if (window.__wnWorkspaceImages && window.self !== window.top) {
   document.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const a = event.target.closest('a[href]');
-    if (!a || !/^(?:https?:|mailto:|tel:)/i.test(a.getAttribute('href') || '')) return;
+    if (!a || !/^(?:https?:||tel:)/i.test(a.getAttribute('href') || '')) return;
     event.preventDefault();
     let note = $('#workspace-external-note');
     if (!note) {
@@ -61,7 +61,7 @@ if (!hasGsap) {
 }
 
 /* ---------- прелоадер: показываем только на первом визите сессии ---------- */
-const loaderSeen = storageGet('sessionStorage', 'wn_loader') === '1';
+const loaderSeen = true;
 if (loaderSeen) {
   document.documentElement.classList.add('loader-skip');
   document.body?.classList.remove('is-loading');
@@ -193,7 +193,7 @@ if ($('#svRoot')) {
          для поисковых систем и ИИ-агентов, которым недоступен JavaScript. */
       groups.forEach(g => { g.hidden = g.dataset.svGroup !== id; });
       $$('#svPills .pill').forEach((p, i) => p.setAttribute('aria-selected', SERVICE_IDS[i] === id ? 'true' : 'false'));
-      document.title = `${title} — цены и сроки — WEBNICSS®`;
+      if (push || location.hash) document.title = `${title} — цены и сроки — WEBNICSS®`;
       if (push && location.hash.slice(1) !== id) history.pushState(null, '', `#${id}`);
       if (hasGsap) ScrollTrigger.refresh();
       if (push) requestAnimationFrame(() => scrollToTarget(document.getElementById(id)));
@@ -244,7 +244,7 @@ if ($('#svRoot')) {
           </a>
         </div>
       </div>`;
-    document.title = `${title} — цены и сроки — WEBNICSS®`;
+    if (push || location.hash) document.title = `${title} — цены и сроки — WEBNICSS®`;
     // Динамически созданные карточки не должны оставаться скрытыми без GSAP.
     if (!hasGsap) $$('#svRoot .st, #svRoot [data-reveal]').forEach(el => el.classList.add('in'));
     if (push && location.hash.slice(1) !== id) history.pushState(null, '', `#${id}`);
@@ -603,7 +603,7 @@ menu.addEventListener('click', e => { if (e.target.closest('.menu-row')) setMenu
       ctx.strokeStyle = g; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(c.x - 90, c.y - 42); ctx.lineTo(c.x, c.y); ctx.stroke();
     }
-    if (!reduce) requestAnimationFrame(frame);
+    if (!reduce && cv.getBoundingClientRect().bottom > 0) requestAnimationFrame(frame); else if (!reduce) {const io=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){io.disconnect();requestAnimationFrame(frame)}});io.observe(cv)}
   })(0);
 })();
 
@@ -728,7 +728,7 @@ if (hasGsap) {
     scrollTrigger: { trigger: '.footer', start: 'top 90%', end: 'top 30%', scrub: true } });
 
   /* загрузчик → интро */
-  gsap.set('[data-intro]', { y: -160, opacity: 0 });
+  gsap.set('[data-intro]', { y: -22, opacity: 0 });
   const finishIntro = () => {
     document.body.classList.remove('is-loading');
     lenis.start();
@@ -743,7 +743,7 @@ if (hasGsap) {
       gsap.set('[data-intro]', { y: 0, opacity: 1 });
       finishIntro();
     } else {
-      gsap.to('[data-intro]', { y: 0, opacity: 1, duration: .9, ease: 'expo.out', stagger: .04,
+      gsap.to('[data-intro]', { y: 0, opacity: 1, duration: .56, ease: 'expo.out', stagger: .025,
         onComplete: finishIntro });
     }
   }

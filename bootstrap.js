@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   try {
-    if (window.sessionStorage.getItem('wn_loader') === '1') {
+    if (document.documentElement) {
       document.documentElement.classList.add('loader-skip');
     }
   } catch (_) { /* Приватный режим или запрет хранилища не должны ломать страницу. */ }

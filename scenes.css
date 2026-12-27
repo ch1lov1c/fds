@@ -1,0 +1,16 @@
+.wn-switch{position:absolute;left:calc(50% + min(32vw,260px));transform:translate(-50%,-50%);z-index:2;display:flex;align-items:center;gap:8px;color:#95f5ff;border:1px solid #78dfee55;background:#071219cf;border-radius:28px;padding:8px 14px;font:12px monospace;min-height:44px}
+.wn-switch b{font:22px Arial;transition:rotate .5s}
+.wn-switch:hover b,.wn-switch:active b{rotate:135deg}
+.wn-switch:hover{border-color:var(--accent)}
+.wn-switch[hidden]{display:none}
+.wn-space{display:block;width:100%;aspect-ratio:1;max-width:620px;justify-self:center;position:sticky;top:10vh;touch-action:pan-y;cursor:grab;background:radial-gradient(circle,#09223270,transparent 70%)}
+.wn-space:active{cursor:grabbing}
+.wn-signal{display:block;width:100%;height:clamp(128px,15vw,230px);margin-top:24px;mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent)}
+#teamCards .tm-card{position:relative!important;rotate:var(--tilt,0deg);transition:rotate .34s ease,translate .42s,border-color .4s,box-shadow .45s}
+#teamCards .tm-media:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--px,50%) var(--py,50%),#98faff45,transparent 52%);opacity:0;transition:opacity .28s}
+#teamCards .tm-card:hover .tm-media:after{opacity:1}
+.sv-row{position:relative}
+.sv-row:after{content:'';position:absolute;pointer-events:none;inset:auto 0 0;height:1px;transform:scaleX(0);background:linear-gradient(90deg,transparent,#42eaff 45%,white,#42eaff 55%,transparent);transition:transform .65s}
+.sv-row:is(:hover,:focus-visible):after{transform:scaleX(1)}
+@media(max-width:900px){.wn-space{position:relative;top:auto;grid-row:1;max-width:420px}.wn-switch{left:auto;right:4vw;transform:translateY(-50%);padding:4px 10px}}
+@media(prefers-reduced-motion:reduce){.wn-switch,.wn-space,.wn-signal{display:none}#teamCards .tm-card{rotate:none;transition:none}}
