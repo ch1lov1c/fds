@@ -117,3 +117,15 @@
 @media print{.loader,.first-orbit{display:none!important}}
 .project-form-card:focus-within{transform:none!important;translate:none!important}
 @media(max-width:850px){.showroom .objectStage{background:linear-gradient(#080a0d 0%,#080a0d 93%,transparent)}.showroom .objects{translate:0 2svh}.showroom .glassBody{width:min(46vw,23svh)}}
+
+:is(.wn-control,.castControl) button{font-size:0;padding:0;display:flex;align-items:center;justify-content:center;line-height:0;-webkit-tap-highlight-color:transparent}
+:is(.wn-control,.castControl) button::before{content:"";width:20px;height:16px;background:currentColor;clip-path:polygon(0 44%,81% 44%,53% 10%,60% 0,100% 50%,60% 100%,53% 90%,81% 56%,0 56%)}
+:is(.wn-control,.castControl) button:first-child::before{transform:scaleX(-1)}
+@media(hover:none){:is(.wn-control,.castControl) button:not(:active){background:#101416;color:#fff}}
+@media(max-width:1000px){
+ header.nav.show-logo{mix-blend-mode:normal;background:#0a0a0b;box-shadow:0 6px 12px #0a0a0b80;height:60px}
+ .studio-grid .wn-space{width:min(86vw,350px);height:auto;aspect-ratio:1}
+}
+
+header.nav.show-logo{mix-blend-mode:normal;background:#0a0a0b;box-shadow:0 6px 12px #0a0a0b80}
+.studio-grid canvas.wn-space{min-width:0;align-self:start}

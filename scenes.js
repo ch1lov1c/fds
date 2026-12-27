@@ -21,22 +21,41 @@
    start();
   }
   new ResizeObserver(()=>{
-   w=canvas.clientWidth;h=canvas.clientHeight;
+   const nextW=canvas.clientWidth,nextH=canvas.clientHeight;
+   if(w===nextW&&h===nextH)return;
+   w=nextW;h=nextH;
    const d=Math.min(devicePixelRatio,1.65);
-   canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,w*d/2,h*d/2);start()
+   canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,w*d/2,h*d/2);
+   if(w&&h)paint(ctx,w,h,t,x,y);
+   start()
   }).observe(canvas);
-  new IntersectionObserver(([e])=>{on=e.isIntersecting;start()}).observe(canvas);
+  new IntersectionObserver(([e])=>{on=e.isIntersecting;start()},{rootMargin:"150px"}).observe(host);
   document.addEventListener('visibilitychange',start);reduce.addEventListener('change',start);
   canvas.addEventListener('pointermove',e=>{mx=e.offsetX/w-.5;my=e.offsetY/h-.5});
   canvas.addEventListener('pointerleave',()=>{mx=my=0});
  }
- const dots=Array.from({length:44},(_,j)=>{
-  const lat=PI*((j+.5)/44-.5),n=Math.ceil(94*cos(lat));
-  return Array.from({length:n},(_,i)=>[cos(lat),sin(lat),tau*i/n,lat])
- }).flat();
+ // Simplified land silhouettes, longitude and latitude in degrees.
+ const land=new Path2D();
+ for(const shape of [
+ '-17 15 -10 29 0 36 11 37 20 32 32 31 43 12 51 12 42 0 40 -12 34 -21 31 -30 18 -35 11 -18 13 -4 9 4 -8 5',
+ '-9 36 -9 44 -1 44 -5 49 8 55 5 60 19 70 33 69 44 66 66 69 71 73 104 77 113 72 140 72 180 66 180 59 164 62 159 51 154 58 141 53 131 42 129 35 121 40 122 30 110 21 106 9 99 14 104 1 98 6 92 22 86 21 77 8 68 23 57 26 48 30 57 22 44 13 34 31 27 36 40 40 29 42 20 38 14 45 16 38 7 44 2 42 0 37',
+ '-168 66 -153 71 -126 70 -109 72 -85 70 -94 60 -82 54 -77 63 -55 52 -67 46 -74 40 -81 31 -81 25 -87 30 -96 28 -95 19 -87 21 -83 11 -77 8 -84 8 -94 16 -106 21 -116 32 -124 41 -124 50 -138 58 -151 61 -164 55 -158 61 -169 63',
+ '-81 7 -72 12 -61 10 -50 2 -35 -6 -40 -18 -49 -28 -55 -36 -67 -54 -74 -51 -72 -34 -71 -19 -81 -5',
+ '113 -22 121 -18 130 -12 138 -17 143 -11 153 -27 149 -37 139 -35 132 -31 115 -35',
+ '-73 78 -54 83 -18 81 -22 69 -45 60 -53 68',
+ '48 -13 50 -16 45 -26 43 -22','-8 50 -5 58 1 52','130 32 144 45 141 36','96 5 106 -6 115 -8 104 -8','109 1 118 7 116 -4 110 -4','131 -3 142 -2 151 -10 138 -8','166 -47 178 -37 174 -44'
+ ]){
+  const pts=shape.split(' ').map(Number);land.moveTo(pts[0],pts[1]);
+  for(let i=2;i<pts.length;i+=2)land.lineTo(pts[i],pts[i+1]);land.closePath();
+ }
+ const dots=[],mask=document.createElement('canvas').getContext('2d');
+ for(let lat=-78;lat<=82;lat+=2){
+  const b=lat*PI/180,step=2/cos(b);
+  for(let lon=-180;lon<180;lon+=step)if(mask.isPointInPath(land,lon,lat,'evenodd'))dots.push([cos(b),sin(b),lon*PI/180]);
+ }
  scene('.studio-grid','wn-space',(c,w,h,t,x,y)=>{
-  const p=document.querySelector('.studio-grid')._pass||0;
-  const R=w*(.21+.105*sin(p*PI)+.07*p),tilt=.72-p*1.16+y*1.6,ct=cos(tilt),st=sin(tilt),turn=t*.19+x*3+p*6.28;
+  const progress=document.querySelector('.studio-grid')._pass||0;
+  const R=Math.min(w,h)*(.292+.039*sin(progress*PI)),tilt=.34-y*.5,ct=cos(tilt),st=sin(tilt),turn=t*.12+x*.75+(progress-.4)*2.6-.58;
   c.save();c.rotate(-.29);
   function orbit(front){
    for(let j=0;j<3;j++){
@@ -57,13 +76,24 @@
   const light=c.createRadialGradient(-R*.26,-R*.4,0,0,0,R*1.1);
   light.addColorStop(0,'#103249');light.addColorStop(.79,'#04101d');light.addColorStop(.9,'#0e5b7a');light.addColorStop(1,'#0bb3ff00');
   c.fillStyle=light;c.beginPath();c.arc(0,0,R*1.1,0,tau);c.fill();
-  for(const [a,b,l,lat] of dots){
-   const q=l+turn,z=a*cos(q)*ct+b*st;if(z<-.08)continue;
-   const pulse=sin(5*l+lat*8+t*1.4)*.5+.5,band=sin(lat*11+sin(3*l+t*.52)*2-t*1.6)*.5+.5;
-   const r=R*(1+.04*pulse+.035*band+.45*(1-Math.min(1,p*3))*sin(l*6+lat*4));
-   const p=Math.max(.65,w/460)*(.68+band*1.15+pulse*.5);
-   c.fillStyle=band>.87?'#dcffff':'#55eaff';c.globalAlpha=.19+.53*band+.23*pulse;
-   c.fillRect(a*sin(q)*r,(b*ct-a*cos(q)*st)*r,p,p)
+  c.lineWidth=.75;c.strokeStyle='#69ddff55';
+  for(let j=0;j<2;j++)for(let i=-75;i<=75;i+=15){
+   let visible=false;c.beginPath();
+   for(let v=-180;v<=180;v+=3){
+    const phi=(j?v:i)*PI/180,q=(j?i:v)*PI/180;
+    if(j&&Math.abs(v)>90)continue;
+    const a=cos(phi),b=sin(phi),z=a*cos(q)*ct+b*st;
+    if(z<0){visible=false;continue}
+    const dx=R*a*sin(q),dy=R*(a*cos(q)*st-b*ct);
+    if(visible)c.lineTo(dx,dy);else c.moveTo(dx,dy);visible=true;
+   }
+   c.stroke()
+  }
+  const size=R*.025;
+  for(const [a,b,l] of dots){
+   const q=l+turn,z=a*cos(q)*ct+b*st;if(z<0)continue;
+   c.fillStyle=z>.65?'#bbfaff':'#5adcff';c.globalAlpha=.52+.48*z;
+   c.fillRect(a*sin(q)*R-size/2,(a*cos(q)*st-b*ct)*R-size/2,size,size)
   }
   c.globalAlpha=1;orbit(true);c.restore();
  });
