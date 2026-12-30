@@ -23,6 +23,28 @@
     tag.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + id;
     document.head.appendChild(tag);
     ym(id, 'init', {trackLinks:true, accurateTrackBounce:true, webvisor:false, clickmap:false});
+    // Только после согласия. Передаются фиксированные категории, без текста полей.
+    let started=false;
+    const metric=(method,...args)=>{try{ym(id,method,...args)}catch{}};
+    document.addEventListener('input',e=>{
+      if(!started&&e.isTrusted&&e.target.matches('#projectInquiry input[name="name"],#projectInquiry input[name="contact"],#projectInquiry textarea[name="message"]')){
+        started=true;metric('reachGoal','wn_form_start');
+      }
+    },true);
+    document.addEventListener('click',e=>{
+      const a=e.target.closest('.choices31 [data-quote]');
+      if(a&&e.isTrusted&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&e.button===0){
+        metric('reachGoal','wn_compare',{format:a.dataset.quote});
+      }
+    },true);
+    try{
+      const host=document.referrer?new URL(document.referrer).hostname:'';
+      const source=new URLSearchParams(location.search).get('utm_source')?.toLowerCase();
+      const sites={'chatgpt.com':'chatgpt','chat.openai.com':'chatgpt','perplexity.ai':'perplexity','claude.ai':'claude','gemini.google.com':'gemini','copilot.microsoft.com':'copilot','alice.yandex.ru':'alice','alisa.yandex.ru':'alice','chat.deepseek.com':'deepseek'};
+      const service=Object.keys(sites).find(h=>host===h||host.endsWith('.'+h));
+      const tag=Object.values(sites).find(n=>source===n||source===n+'.com')||sites[source];
+      if(service||typeof tag==='string')metric('params',{ai_source:service?sites[service]:tag,ai_signal:service?'referrer':'utm'});
+    }catch{}
   }
   function show(allow) {
     notice.hidden = allow !== null;
