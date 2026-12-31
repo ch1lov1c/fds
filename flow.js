@@ -2,7 +2,7 @@
 'use strict';
 const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)],route=document.body.dataset.route;
 const calm=matchMedia('(prefers-reduced-motion: reduce)'),clamp=v=>Math.min(1,Math.max(0,v));
-const labels={'landing':'Лендинг','site-catering':'Меню и корзина','site-auto':'Запись на ремонт','site-master':'Портфолио','telegram-bot':'Диалог с ботом',miniapp:'Mini App',automation:'Интеграции',ai:'Нейросети','3d':'3D-модель',moscow:'Онлайн-студия',projects:'Кейсы',prices:'Цены',service:'Услуги','404':'404'};
+const labels={'landing':'Лендинг','site-catering':'Меню и корзина','site-auto':'Запись на ремонт','site-master':'Портфолио','telegram-bot':'Диалог с ботом',miniapp:'Mini App',automation:'Интеграции',ai:'Нейросети','3d':'3D-модель',moscow:'Онлайн-студия',projects:'Кейсы',prices:'Сроки',service:'Услуги','404':'404'};
 const header=$('.page-head'), art=document.createElement('div');
 const box=(x,y,w,h,r=5,fill='#12303a')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="#8bd9f4" stroke-opacity=".42"/>';
 const line=(d,color='#70eeff',w=1.6)=>'<path d="'+d+'" stroke="'+color+'" stroke-width="'+w+'" fill="none" stroke-linecap="round" stroke-linejoin="round" class="trace" pathLength="1"/>';
@@ -50,8 +50,6 @@ for(const el of list){
 if(entries.length>1)document.body.append(map);
 const targets=all('.sv-type,.case-block,.process-step,.price-group tr,.pj-card,.legal-block,.price-h2,.pj-title,.legal-block h2,.teaser-head .section-display,.team .section-display,.faq .section-display,.price-group h2,.sv-hero h2,.project-contact-copy h2');
 for(const el of targets)if(el.tagName==='H2')el.classList.add('flow-rule');
-const rows=all('.price-table .p'),value=e=>Number(e.textContent.replace(/\D/g,'')),largest=Math.max(1,...rows.map(value));
-rows.forEach(e=>e.style.setProperty('--ratio',100*value(e)/largest+'%'));
 const visible=new Set();
 let pending=false,active=-1;
 const watch=new IntersectionObserver(events=>{for(const e of events)e.isIntersecting?visible.add(e.target):visible.delete(e.target);queue()},{rootMargin:'15% 0px'});

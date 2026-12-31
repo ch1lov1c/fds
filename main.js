@@ -37,16 +37,15 @@ const storageRemove = (kind, key) => { try { window[kind].removeItem(key); } cat
 // При обновлении пробуем удалить устаревшие записи прежней версии сайта.
 storageRemove('localStorage', 'wn_cart');
 storageRemove('sessionStorage', 'wn_cart_review');
-const money = n => n.toLocaleString('ru-RU') + ' ₽';
 // Telegram открывает черновик: посетитель сам решает, отправлять ли сообщение.
 const telegramContact = text => `https://t.me/webnicssmng?text=${encodeURIComponent(text)}`;
 const vkContact = 'https://vk.me/webnicss';
 // В URL передаём только идентификатор услуги, никогда — данные посетителя.
 const projectFormLink = (id, index) => `index.html?service=${encodeURIComponent(id + '.' + index)}#project-form`;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce = !!window.wnLite || matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hasGsap = !!(window.gsap && window.ScrollTrigger && window.Lenis);
-if (!hasGsap) {
+if (!hasGsap && !window.wnLite) {
   document.documentElement.classList.add('no-gsap');
   // фолбэк: без анимационной библиотеки сразу снимаем прелоадер,
   // чтобы страница не осталась чёрной (офлайн, превью, блокировка CDN)
@@ -185,7 +184,7 @@ if ($('#svRoot')) {
          для поисковых систем и ИИ-агентов, которым недоступен JavaScript. */
       groups.forEach(g => { g.hidden = g.dataset.svGroup !== id; });
       $$('#svPills .pill').forEach((p, i) => p.setAttribute('aria-selected', SERVICE_IDS[i] === id ? 'true' : 'false'));
-      if (push || location.hash) document.title = `${title} — цены и сроки — WEBNICSS®`;
+      if (push || location.hash) document.title = `${title} — состав работ и сроки — WEBNICSS®`;
       if (push && location.hash.slice(1) !== id) history.pushState(null, '', `#${id}`);
       if (hasGsap) ScrollTrigger.refresh();
       if (push) requestAnimationFrame(() => scrollToTarget(document.getElementById(id)));
@@ -206,7 +205,7 @@ if ($('#svRoot')) {
             <p class="sv-type-desc">${t.d}</p>
             <ul class="sv-type-feats">${t.f.map(x => `<li>${x}</li>`).join('')}</ul>
             <div class="sv-type-foot">
-              <div><b>${t.p === null ? 'по запросу' : (t.from ? 'от ' + money(t.p) : money(t.p))}</b><span>${t.t}</span></div>
+              <div><b>${t.t}</b></div>
               <div class="contact-actions">
                 <a class="btn-chip" href="${telegramContact(`Здравствуйте! Интересует услуга «${t.n}». Хочу обсудить детали с WEBNICSS.`)}" target="_blank" rel="noopener noreferrer" data-cursor aria-label="Написать в Telegram об услуге ${t.n}">
                   <span class="btn-label">Написать в Telegram</span><span class="btn-arrow" aria-hidden="true">↗</span>
@@ -236,7 +235,7 @@ if ($('#svRoot')) {
           </a>
         </div>
       </div>`;
-    if (push || location.hash) document.title = `${title} — цены и сроки — WEBNICSS®`;
+    if (push || location.hash) document.title = `${title} — состав работ и сроки — WEBNICSS®`;
     // Динамически созданные карточки не должны оставаться скрытыми без GSAP.
     if (!hasGsap) $$('#svRoot .st, #svRoot [data-reveal]').forEach(el => el.classList.add('in'));
     if (push && location.hash.slice(1) !== id) history.pushState(null, '', `#${id}`);
@@ -506,7 +505,7 @@ function bootGlitch() {
    КУРСОР
    ============================================================ */
 (function cursor() {
-  if (matchMedia('(pointer: coarse)').matches) return;
+  if (window.wnLite || matchMedia('(pointer: coarse)').matches) return;
   const c = $('.cursor');
   let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y, on = false;
   addEventListener('mousemove', e => {
@@ -553,7 +552,7 @@ menu.addEventListener('click', e => { if (e.target.closest('.menu-row')) setMenu
    ============================================================ */
 (function starfield() {
   const cv = $('#heroCanvas');
-  if (!cv) return;
+  if (!cv || window.wnLite) return;
   const ctx = cv.getContext('2d');
   let W, H, stars = [], comets = [];
   const mouse = { x: 0, y: 0 };
@@ -732,13 +731,16 @@ if (hasGsap) {
 } else {
   /* ---------- ФОЛБЭК БЕЗ GSAP ---------- */
   document.documentElement.classList.add('no-gsap');
+  const navLite=$('.nav'), homeLite=$('.hero');
+  const logoLite=()=>navLite?.classList.toggle('show-logo',!homeLite||scrollY>innerHeight*.45);
+  logoLite();if(homeLite)addEventListener('scroll',logoLite,{passive:true});
   document.body.classList.remove('is-loading'); deepLink();
   const io = new IntersectionObserver(es => es.forEach(en => {
     if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-  }), { threshold: .15 });
+  }), { threshold: 0 });
   $$('.st,[data-reveal],.ft-line,.ft-cta').forEach(el => io.observe(el));
   /* марки на CSS */
   const track = $('#marquee');
-  if (track) track.style.animation = 'marqueeX 26s linear infinite';
+  if (track && !reduce) track.style.animation = 'marqueeX 26s linear infinite';
   $('.to-top')?.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
 }

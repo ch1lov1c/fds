@@ -1,0 +1,26 @@
+.watch-stage:not(.is-ready) .watch-fallback{display:block}
+.wn-lite .watch-hint,.wn-lite .watch-loader,.wn-lite .sv-core,.wn-lite .hero-icons,.wn-lite .glitch::before,.wn-lite .glitch::after,.wn-lite .cursor{display:none!important}
+.wn-lite .hero-sticky{position:relative}
+.wn-lite .wn-space{pointer-events:none}
+.wn-lite .liteArt{position:relative;flex:1;min-height:0;pointer-events:none}
+.liteArt canvas{position:absolute;width:100%;height:100%;object-fit:contain;inset:0}
+.wn-lite :is(.nav,.menu,.menu-btn,.quote-panel,.tm-card,.btn,.nav-logo,.nav-cta,.cookie-notice){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.wn-lite body :is(.marquee-track,.glitch,.tm-card,.tm-card img,.btn-arrow,.hero-sticky *, .iris i){animation:none!important;will-change:auto}
+.wn-lite .tm-cards .tm-card{opacity:1;transform:none}
+.wn-lite .no-motion,.wn-lite .st,.wn-lite [data-reveal]{filter:none}
+.wn-lite .price-table td.f,.price-table td.f{width:auto}
+@supports(animation-timeline:scroll()){
+ @media(prefers-reduced-motion:no-preference){
+ .liteArt canvas{animation:knot32 linear both;animation-timeline:scroll(root);animation-range:0px 95vh}
+ @keyframes knot32{to{transform:rotate(70deg) scale(.8)}}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .wn-lite .studio-grid{grid-template-columns:1fr}
+ .wn-lite *,.wn-lite *::before,.wn-lite *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+.loader{transition:clip-path .36s ease-out}
+html:not(.wn-enter) .loader{animation:wnTimeout 0s 2.6s forwards}
+@keyframes wnTimeout{to{visibility:hidden;pointer-events:none}}
+body.is-loading{animation:wnUnlock 0s 2.6s forwards}
+@keyframes wnUnlock{to{overflow:auto}}

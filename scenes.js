@@ -4,13 +4,13 @@
  const {PI,sin,cos}=Math, tau=2*PI;
  // One clock for visible sections. Drawing resolution is bounded on high-DPI phones.
  function scene(selector,name,paint){
-  const host=document.querySelector(selector);
+  if(window.wnLite && name!=='wn-space')return; const host=document.querySelector(selector);
   if(!host)return;
   const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
   if(!ctx)return;
   canvas.className=name;canvas.setAttribute('aria-hidden','true');host.append(canvas);
   let frame=0,last=0,t=0,w,h,on=false,mx=0,my=0,x=0,y=0;
-  function start(){if(on&&!document.hidden&&!reduce.matches&&!frame&&w&&h)frame=requestAnimationFrame(loop)}
+  function start(){if(window.wnLite)return;if(on&&!document.hidden&&!reduce.matches&&!frame&&w&&h)frame=requestAnimationFrame(loop)}
   function loop(now){
    frame=0;if(!on||document.hidden||reduce.matches||!w||!h)return;
    if(now-last>30){
@@ -24,7 +24,7 @@
    const nextW=canvas.clientWidth,nextH=canvas.clientHeight;
    if(w===nextW&&h===nextH)return;
    w=nextW;h=nextH;
-   const d=Math.min(devicePixelRatio,1.65);
+   const d=window.wnLite?1:Math.min(devicePixelRatio,1.65);
    canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,w*d/2,h*d/2);
    if(w&&h)paint(ctx,w,h,t,x,y);
    start()

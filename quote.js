@@ -15,8 +15,8 @@
  const message=form.elements.message;
  function display(){
    const item=catalog.get(product.value);
-   summary.querySelector('strong').textContent=item.p?(item.from?'от ':'')+item.p.toLocaleString('ru-RU')+' ₽':'По запросу';
-   summary.querySelector('p').textContent=(item.t==='за месяц'?'Оплата ':'Срок — ')+item.t;
+   summary.querySelector('strong').textContent='Что входит';
+   summary.querySelector('p').textContent=(item.t==='за месяц'?'Период — ':'Срок — ')+item.t;
    summary.querySelector('ul').replaceChildren(...item.f.map(s=>{const li=document.createElement('li');li.textContent=s;return li}));
    const draft='Здравствуйте! '+(brief?brief+' ':'')+'Хочу обсудить услугу «'+item.n+'». Подскажите, что нужно для оценки стоимости и сроков?';
    find('#qTelegram').href=data.site.telegram+'?text='+encodeURIComponent(draft);
